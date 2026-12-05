@@ -5,7 +5,7 @@ Monochrome i3 rice, tmux setup and pentest tool installs for a fresh Kali box. L
 ## Install
 
 ```sh
-git clone https://github.com/<you>/kali-dotfiles.git ~/kali-dotfiles
+git clone https://github.com/0xsaturnCS/kali-dotfiles.git ~/kali-dotfiles
 cd ~/kali-dotfiles
 ./install.sh
 ```
