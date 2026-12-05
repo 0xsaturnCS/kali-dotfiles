@@ -2,9 +2,10 @@
 # Quick Kali rice: i3, i3status, rofi, tmux, wallpaper, fonts.
 # Pentest tools live in tools/install-tools.sh.
 #
-#   ./install.sh            packages + fonts + link configs
+#   ./install.sh            packages + fonts + copy configs into place
 #   ./install.sh --no-apt   skip apt (configs and fonts only)
-#   ./install.sh --copy     copy files instead of symlinking them
+#   ./install.sh --link     symlink configs to this clone instead of copying
+#                           (edits land in the repo, but keep the clone around)
 #
 # Existing files are moved to <name>.bak.<timestamp> before anything is replaced.
 set -euo pipefail
@@ -12,11 +13,12 @@ set -euo pipefail
 REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 STAMP="$(date +%Y%m%d-%H%M%S)"
 DO_APT=1
-MODE=link
+MODE=copy
 
 for arg in "$@"; do
     case "$arg" in
         --no-apt) DO_APT=0 ;;
+        --link)   MODE=link ;;
         --copy)   MODE=copy ;;
         -h|--help) sed -n '2,9p' "$0"; exit 0 ;;
         *) echo "Unknown option: $arg"; exit 1 ;;
@@ -86,6 +88,7 @@ place() {   # place <repo-relative source> <absolute destination>
         echo "    backup: $dst.bak.$STAMP"
     fi
     if [ "$MODE" = link ]; then ln -s "$src" "$dst"; else cp -r "$src" "$dst"; fi
+    [ "$MODE" = copy ] && [ -f "$src" ] && [ -x "$src" ] && chmod +x "$dst"
     echo "    $MODE: $dst"
 }
 
@@ -102,7 +105,6 @@ place alacritty/alacritty.toml         "$HOME/.config/alacritty/alacritty.toml"
 place wallpapers/metal-h.png           "$HOME/Pictures/wallpapers/metal-h.png"
 place wallpapers/metal-v.png           "$HOME/Pictures/wallpapers/metal-v.png"
 place bin/vpn-tui                      "$HOME/.local/bin/vpn-tui"
-chmod +x "$REPO/bin/vpn-tui"
 
 mkdir -p "$HOME/tmux-logs" "$HOME/vpn"   # tmux prefix+L logging, vpn-tui configs
 

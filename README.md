@@ -15,9 +15,9 @@ Then log out and choose **i3** at the login screen.
 | Option | Effect |
 | --- | --- |
 | `--no-apt` | Skip package install, only place configs and fonts |
-| `--copy` | Copy files instead of symlinking them to the repo |
+| `--link` | Symlink configs to the clone instead of copying. Edits then land in the repo, but deleting the clone breaks them |
 
-By default configs are symlinked, so editing `~/.config/i3/config` edits the repo copy. Commit and push to save changes. Anything already in place is moved to `<file>.bak.<timestamp>` first.
+By default configs are copied, so the clone can be deleted after install. Anything already in place is moved to `<file>.bak.<timestamp>` first.
 
 ## What's in it
 
@@ -36,6 +36,9 @@ By default configs are symlinked, so editing `~/.config/i3/config` edits the rep
 Fonts (downloaded by the installer into `~/.local/share/fonts`): Inter for i3 and the bar, JetBrainsMono Nerd Font for icons and rofi.
 
 ## VM performance notes
+
+`./optimize.sh` (sudo) trims a fresh VM: hides the Bluetooth, printer and colour applets, makes Docker start on demand, disables boot services a VM does not need (smartmontools, wait-online, cups, apt-daily), caps the journal at 100M, removes old kernels and clears the apt cache.
+
 
 - No compositor (picom) and qterminal instead of a GPU terminal. Both matter when the VM renders on the CPU (llvmpipe). If you enable "Accelerate 3D graphics" in VMware, kitty/alacritty and picom become reasonable options.
 - `vmware-user-suid-wrapper` is autostarted for clipboard sharing and auto resize.
