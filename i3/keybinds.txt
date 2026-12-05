@@ -1,0 +1,27 @@
+i3 KEYBINDS   (Mod = Alt)
+========================
+
+Alt+Enter             terminal
+Alt+d                 app launcher (rofi)
+Alt+c                 code-oss (VS Code)
+Alt+k                 VPN TUI
+Alt+Tab               switch window
+Alt+Shift+q           close window
+
+Alt+arrows            focus window
+Alt+Shift+arrows      move window
+Alt+1..0              go to workspace
+Alt+Shift+1..0        send window to workspace
+
+Alt+h / Alt+v         next window opens beside / below
+Alt+f                 fullscreen
+Alt+w / Alt+e         tabbed / split layout
+Alt+Shift+Space       float / unfloat
+Alt+drag              move floating window
+Alt+r                 resize mode (arrows, Esc to exit)
+
+Alt+Shift+c           reload config
+Alt+Shift+r           restart i3
+Alt+Shift+e           log out
+
+Config: ~/.config/i3/config

@@ -1,0 +1,47 @@
+# i3status: minimal, spaced-out blocks (icons from JetBrainsMono Nerd Font)
+general {
+        colors = false
+        interval = 5
+        output_format = "i3bar"
+}
+
+order += "cpu_usage"
+order += "memory"
+order += "disk /"
+order += "ethernet tun0"
+order += "ethernet _first_"
+order += "tztime local"
+
+cpu_usage {
+        format = "  %usage"
+        separator = false
+        separator_block_width = 28
+}
+memory {
+        format = "  %used/%total"
+        memory_used_method = "classical"
+        separator = false
+        separator_block_width = 28
+}
+disk "/" {
+        format = "󰋊  %avail"
+        separator = false
+        separator_block_width = 28
+}
+# VPN (OpenVPN/HTB tun0): only shown while connected
+ethernet tun0 {
+        format_up = "󰖂  VPN %ip"
+        format_down = ""
+        separator = false
+        separator_block_width = 28
+}
+ethernet _first_ {
+        format_up = "󰈀  %ip"
+        format_down = "󰈀  offline"
+        separator = false
+        separator_block_width = 28
+}
+tztime local {
+        format = "󰥔  %a %d %b   %H:%M "
+        separator = false
+}

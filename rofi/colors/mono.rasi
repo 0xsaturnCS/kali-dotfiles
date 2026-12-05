@@ -1,0 +1,9 @@
+/* monochrome palette (matches i3 theme) */
+* {
+    background:     #111111FF;
+    background-alt: #1E1E1EFF;
+    foreground:     #CCCCCCFF;
+    selected:       #EEEEEEFF;
+    active:         #777777FF;
+    urgent:         #FFFFFFFF;
+}

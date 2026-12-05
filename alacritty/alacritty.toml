@@ -1,0 +1,49 @@
+# Monochrome Alacritty
+[window]
+padding = { x = 14, y = 12 }
+opacity = 0.96
+decorations = "Full"
+dynamic_title = true
+
+[font]
+normal = { family = "JetBrainsMono Nerd Font", style = "Regular" }
+bold   = { family = "JetBrainsMono Nerd Font", style = "Bold" }
+italic = { family = "JetBrainsMono Nerd Font", style = "Italic" }
+size = 11.0
+
+[cursor]
+style = { shape = "Block", blinking = "On" }
+
+[scrolling]
+history = 20000
+
+[selection]
+save_to_clipboard = true
+
+[colors.primary]
+background = "#000000"
+foreground = "#e6e6e6"
+[colors.cursor]
+text = "#000000"
+cursor = "#ffffff"
+[colors.selection]
+text = "#000000"
+background = "#d0d0d0"
+[colors.normal]
+black   = "#1c1c1c"
+red     = "#e06c75"
+green   = "#98c379"
+yellow  = "#e5c07b"
+blue    = "#61afef"
+magenta = "#c678dd"
+cyan    = "#56b6c2"
+white   = "#d0d0d0"
+[colors.bright]
+black   = "#5c6370"
+red     = "#ff7a85"
+green   = "#b5e890"
+yellow  = "#ffd68a"
+blue    = "#7cc4ff"
+magenta = "#de9bff"
+cyan    = "#6fd3df"
+white   = "#ffffff"
